@@ -10,7 +10,12 @@ import {
   ShieldCheck,
   Check,
   Eye,
-  MessageSquare
+  MessageSquare,
+  Clock,
+  ExternalLink,
+  Trash2,
+  AlertCircle,
+  FileCheck
 } from 'lucide-react';
 
 export const UserProfileModal: React.FC = () => {
@@ -24,16 +29,21 @@ export const UserProfileModal: React.FC = () => {
     properties,
     favorites,
     bookings,
-    openPropertyDetail
+    recentViews,
+    recentProperties,
+    removeRecentView,
+    clearRecentViews,
+    openPropertyDetail,
+    pendingApprovalsCount
   } = useApp();
 
-  const [tab, setTab] = useState<'listings' | 'favorites' | 'bookings'>('listings');
+  const [tab, setTab] = useState<'listings' | 'favorites' | 'bookings' | 'recent'>('listings');
 
   if (activeModal !== 'profile') return null;
 
   // Filter properties listed by current user (if agent/landlord) or all
   const myListedProperties = properties.filter(
-    p => p.agent.id === currentUser.id || currentUser.role === 'buyer'
+    p => p.agent.id === currentUser.id || p.submittedBy?.userId === currentUser.id || currentUser.role === 'buyer'
   );
 
   const favoriteProperties = properties.filter(p => favorites.includes(p.id));
@@ -58,6 +68,11 @@ export const UserProfileModal: React.FC = () => {
                 {currentUser.verifiedBadge && (
                   <ShieldCheck className="w-4 h-4 text-[#d4af37]" />
                 )}
+                {currentUser.role === 'admin' && (
+                  <span className="bg-[#d4af37]/20 text-[#d4af37] text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full border border-[#d4af37]/30">
+                    Administrator
+                  </span>
+                )}
               </div>
               <p className="text-xs text-[#888888] capitalize">
                 {currentUser.role} • {currentUser.email}
@@ -73,12 +88,31 @@ export const UserProfileModal: React.FC = () => {
           </button>
         </div>
 
+        {/* Admin Quick Action Banner */}
+        {currentUser.role === 'admin' && (
+          <div className="px-6 py-3 bg-[#15130b] border-b border-[#d4af37]/30 flex items-center justify-between">
+            <div className="flex items-center gap-2.5 text-xs text-[#d4af37]">
+              <ShieldCheck className="w-4 h-4" />
+              <span>
+                <strong>Administrator Access:</strong> {pendingApprovalsCount} property listings currently in the compliance review queue.
+              </span>
+            </div>
+            <button
+              onClick={() => setActiveModal('admin_approvals')}
+              className="px-3.5 py-1.5 bg-[#d4af37] text-black font-extrabold rounded-xl text-xs hover:bg-[#c5a028] transition-all shadow-md flex items-center gap-1.5"
+            >
+              <FileCheck className="w-3.5 h-3.5" />
+              Open Verification Portal ({pendingApprovalsCount})
+            </button>
+          </div>
+        )}
+
         {/* Role Switcher Banner */}
-        <div className="p-3 bg-[#121210] border-b border-[#d4af37]/20 flex items-center justify-between px-6">
+        <div className="p-3 bg-[#121210] border-b border-[#d4af37]/20 flex flex-wrap items-center justify-between px-6 gap-2">
           <span className="text-xs font-serif font-bold text-[#d4af37]">
             {t.switchUserRole}:
           </span>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             {allUsers.map(u => (
               <button
                 key={u.id}
@@ -132,15 +166,62 @@ export const UserProfileModal: React.FC = () => {
             <Calendar className="w-4 h-4" />
             {t.myBookings} ({bookings.length})
           </button>
+
+          <button
+            onClick={() => setTab('recent')}
+            className={`py-3 px-4 text-xs font-bold border-b-2 flex items-center gap-1.5 transition-all ${
+              tab === 'recent'
+                ? 'border-[#d4af37] text-[#d4af37]'
+                : 'border-transparent text-[#888888] hover:text-[#e0e0e0]'
+            }`}
+          >
+            <Clock className="w-4 h-4" />
+            {t.recentViews} ({recentViews.length})
+          </button>
         </div>
 
         {/* Tab Content */}
         <div className="p-6 overflow-y-auto flex-1">
           {tab === 'listings' && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {myListedProperties.map(p => (
-                <PropertyCard key={p.id} property={p} />
-              ))}
+            <div className="space-y-4">
+              <div className="flex items-center justify-between text-xs text-[#888]">
+                <span>Properties submitted by or assigned to your profile</span>
+                {currentUser.role === 'admin' && (
+                  <button
+                    onClick={() => setActiveModal('admin_approvals')}
+                    className="text-[#d4af37] hover:underline font-bold"
+                  >
+                    View All Admin Approvals →
+                  </button>
+                )}
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {myListedProperties.map(p => (
+                  <div key={p.id} className="relative">
+                    {/* Approval Status Overlay Ribbon */}
+                    {p.approvalStatus && (
+                      <div className="mb-2 flex items-center justify-between text-xs px-1">
+                        <span className={`px-2.5 py-0.5 rounded-full font-bold text-[10px] uppercase border flex items-center gap-1 ${
+                          p.approvalStatus === 'approved'
+                            ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30'
+                            : p.approvalStatus === 'pending_review'
+                            ? 'bg-amber-500/15 text-amber-400 border-amber-500/30'
+                            : 'bg-red-500/15 text-red-400 border-red-500/30'
+                        }`}>
+                          {p.approvalStatus === 'approved' ? '✓ Marketplace Live' : p.approvalStatus === 'pending_review' ? '⏳ Under Compliance Review' : '⚠ Requires Correction'}
+                        </span>
+                        {p.documents && (
+                          <span className="text-[11px] text-[#777]">
+                            {p.documents.filter(d => d.verified).length}/{p.documents.length} Docs Certified
+                          </span>
+                        )}
+                      </div>
+                    )}
+                    <PropertyCard property={p} />
+                  </div>
+                ))}
+              </div>
             </div>
           )}
 
@@ -173,9 +254,45 @@ export const UserProfileModal: React.FC = () => {
               ))}
             </div>
           )}
+
+          {tab === 'recent' && (
+            <div>
+              {recentViews.length === 0 ? (
+                <p className="text-xs text-[#666666] text-center py-8">
+                  No recently viewed properties yet. Explore listings to populate your offline cache.
+                </p>
+              ) : (
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between pb-2 border-b border-[#1f1f1f]">
+                    <span className="text-xs text-[#888888]">
+                      {recentViews.length} properties cached locally in your browser storage.
+                    </span>
+                    <button
+                      onClick={clearRecentViews}
+                      className="text-xs text-[#888888] hover:text-red-400 flex items-center gap-1 transition-colors"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                      <span>{t.clearRecentViews}</span>
+                    </button>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {recentViews.map(item => {
+                      const prop = recentProperties.find(p => p.id === item.propertyId) || item.propertySnapshot;
+                      return (
+                        <div key={item.propertyId} className="relative">
+                          <PropertyCard property={prop} />
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
         </div>
 
       </div>
     </div>
   );
 };
+

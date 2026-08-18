@@ -1,4 +1,4 @@
-import { Property, User, Conversation, Message, ViewingBooking, SavedSearch, AppNotification } from '../types';
+import { Property, User, Conversation, Message, ViewingBooking, SavedSearch, AppNotification, AgentCredential } from '../types';
 
 export const INITIAL_PROPERTIES: Property[] = [
   {
@@ -368,21 +368,325 @@ export const INITIAL_PROPERTIES: Property[] = [
     yearBuilt: 2021,
     pricePeriod: 'month',
     status: 'available',
+    approvalStatus: 'approved',
     featured: false,
     viewsCount: 850,
     createdAt: '2026-08-09'
+  },
+  {
+    id: 'prop-pending-101',
+    title: 'Eko Atlantic Oceanfront Penthouse & Sky Deck',
+    tagline: 'Ultra-contemporary waterfront duplex penthouse with ocean horizon views',
+    description: 'Spectacular penthouse residence offering dramatic ocean views in the newly developed Eko Atlantic coastal district. Features floor-to-ceiling soundproof glass, private high-speed elevator access, custom Italian marble flooring, and smart home climate control.',
+    price: 185000000,
+    listingType: 'sale',
+    propertyType: 'apartment',
+    bedrooms: 4,
+    bathrooms: 4.5,
+    sqft: 4500,
+    address: 'Plot 12, Tower Boulevard, Eko Atlantic City',
+    city: 'Lagos',
+    state: 'Lagos State',
+    zipCode: '101241',
+    location: { lat: 6.4168, lng: 3.4088 },
+    images: [
+      {
+        id: 'pimg-1',
+        url: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80',
+        angleName: 'Oceanfront Terrace & Sky Deck',
+        category: 'exterior'
+      },
+      {
+        id: 'pimg-2',
+        url: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
+        angleName: 'Grand Living Salon & Dining',
+        category: 'living'
+      },
+      {
+        id: 'pimg-3',
+        url: 'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=80',
+        angleName: 'Gourmet Marble Kitchen',
+        category: 'kitchen'
+      },
+      {
+        id: 'pimg-4',
+        url: 'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1200&q=80',
+        angleName: 'Primary Oceanview Master Suite',
+        category: 'bedroom'
+      }
+    ],
+    amenities: ['Pool', 'Waterfront', 'Air Conditioning', 'Elevator', 'Security System', 'Gym', 'Garage/Parking', 'Balcony'],
+    agent: {
+      id: 'agent-1',
+      name: 'Sarah Jenkins',
+      role: 'Agent',
+      avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=250&q=80',
+      phone: '+234 (1) 892-4100',
+      email: 's.jenkins@premierrealty.com',
+      agencyName: 'Premier Coastal Realty',
+      rating: 4.9,
+      reviewsCount: 42,
+      verified: true
+    },
+    yearBuilt: 2024,
+    pricePeriod: 'total',
+    status: 'available',
+    approvalStatus: 'pending_review',
+    submittedBy: {
+      userId: 'agent-1',
+      userName: 'Sarah Jenkins',
+      userEmail: 's.jenkins@premierrealty.com',
+      role: 'agent',
+      submittedAt: '2026-08-16T14:20:00.000Z'
+    },
+    documents: [
+      {
+        id: 'doc-101',
+        name: 'Certificate of Occupancy (C of O) - Land Registry Lagos',
+        type: 'c_of_o',
+        fileSize: '3.4 MB',
+        uploadedAt: '2026-08-16',
+        verified: true,
+        verifiedBy: 'Victoria Sterling (Admin)',
+        verifiedAt: '2026-08-16T16:00:00Z',
+        notes: 'Official C of O Registered No. 42/42/2023 at Lagos State Land Bureau.'
+      },
+      {
+        id: 'doc-102',
+        name: 'Registered Cadastral Survey Plan (Beacon Verified)',
+        type: 'survey_plan',
+        fileSize: '2.1 MB',
+        uploadedAt: '2026-08-16',
+        verified: false,
+        notes: 'Pillar numbers LG/2023/8802 verified by state surveyor.'
+      },
+      {
+        id: 'doc-103',
+        name: 'Lagos State Physical Planning Development Permit (LASPPPA)',
+        type: 'building_permit',
+        fileSize: '1.8 MB',
+        uploadedAt: '2026-08-16',
+        verified: false,
+        notes: 'Approval for high-rise residential structure up to 24 floors.'
+      },
+      {
+        id: 'doc-104',
+        name: 'National Identity & Agent Power of Attorney',
+        type: 'owner_id',
+        fileSize: '950 KB',
+        uploadedAt: '2026-08-16',
+        verified: true,
+        verifiedBy: 'Victoria Sterling (Admin)',
+        verifiedAt: '2026-08-16T16:05:00Z',
+        notes: 'Government NIN identification and certified legal mandate.'
+      }
+    ],
+    featured: true,
+    viewsCount: 24,
+    createdAt: '2026-08-16'
+  },
+  {
+    id: 'prop-pending-102',
+    title: 'Banana Island 5-Bedroom Smart Villa with Infinity Pool',
+    tagline: 'Private gated mansion with dock access, cinema room, and solar energy system',
+    description: 'An architectural masterpiece situated in exclusive Banana Island, Ikoyi. Boasts automated smart-home lighting, a 10-seater private cinema room, 100% solar microgrid with Tesla Powerwalls, temperature-controlled wine cellar, and manicured tropical gardens.',
+    price: 420000000,
+    listingType: 'sale',
+    propertyType: 'villa',
+    bedrooms: 5,
+    bathrooms: 6,
+    sqft: 6800,
+    address: 'Zone B, Ocean Drive, Banana Island',
+    city: 'Lagos',
+    state: 'Lagos State',
+    zipCode: '101233',
+    location: { lat: 6.4589, lng: 3.4477 },
+    images: [
+      {
+        id: 'pimg-201',
+        url: 'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=1200&q=80',
+        angleName: 'Front Facade & Infinity Pool',
+        category: 'exterior'
+      },
+      {
+        id: 'pimg-202',
+        url: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80',
+        angleName: 'Double-Volume Living Hall',
+        category: 'living'
+      },
+      {
+        id: 'pimg-203',
+        url: 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1200&q=80',
+        angleName: 'Designer Kitchen & Wine Wall',
+        category: 'kitchen'
+      },
+      {
+        id: 'pimg-204',
+        url: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=80',
+        angleName: 'Primary Bathroom & Freestanding Tub',
+        category: 'bathroom'
+      }
+    ],
+    amenities: ['Pool', 'Garden', 'Garage/Parking', 'Air Conditioning', 'Security System', 'Gym', 'EV Charging', 'Waterfront'],
+    agent: {
+      id: 'agent-2',
+      name: 'David Miller',
+      role: 'Landlord',
+      avatar: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=250&q=80',
+      phone: '+234 (1) 551-9022',
+      email: 'david@urbanliving.com',
+      agencyName: 'Urban Living Real Estate',
+      rating: 4.8,
+      reviewsCount: 28,
+      verified: true
+    },
+    yearBuilt: 2025,
+    pricePeriod: 'total',
+    status: 'available',
+    approvalStatus: 'pending_review',
+    submittedBy: {
+      userId: 'agent-2',
+      userName: 'David Miller',
+      userEmail: 'david@urbanliving.com',
+      role: 'landlord',
+      submittedAt: '2026-08-17T01:10:00.000Z'
+    },
+    documents: [
+      {
+        id: 'doc-201',
+        name: 'Deed of Assignment with Governor’s Consent Endorsement',
+        type: 'deed_of_assignment',
+        fileSize: '4.2 MB',
+        uploadedAt: '2026-08-17',
+        verified: false,
+        notes: 'Governor’s Consent registered in Lagos Land Registry.'
+      },
+      {
+        id: 'doc-202',
+        name: 'Structural Engineering Integrity & Soil Test Certificate',
+        type: 'structural_report',
+        fileSize: '5.1 MB',
+        uploadedAt: '2026-08-17',
+        verified: false,
+        notes: 'Soil test and pilling integrity certified by Nigerian Institute of Structural Engineers.'
+      },
+      {
+        id: 'doc-203',
+        name: 'Federal Inland Revenue Tax Clearance Certificate 2025/2026',
+        type: 'tax_clearance',
+        fileSize: '1.2 MB',
+        uploadedAt: '2026-08-17',
+        verified: true,
+        verifiedBy: 'Victoria Sterling (Admin)',
+        verifiedAt: '2026-08-17T02:00:00Z',
+        notes: 'Up-to-date withholding and capital gains tax clearance.'
+      }
+    ],
+    featured: false,
+    viewsCount: 12,
+    createdAt: '2026-08-17'
+  },
+  {
+    id: 'prop-rejected-101',
+    title: 'Ikoyi Parkview Executive 4-Bedroom Terrace',
+    tagline: 'Modern luxury terrace with private elevator and rooftop patio',
+    description: 'Executive 4-bedroom terrace duplex in prime Parkview Estate with rooftop lounge and 24/7 security.',
+    price: 28000000,
+    listingType: 'rent',
+    propertyType: 'townhouse',
+    bedrooms: 4,
+    bathrooms: 4,
+    sqft: 3200,
+    address: 'Parkview Estate, Ikoyi',
+    city: 'Lagos',
+    state: 'Lagos State',
+    zipCode: '101233',
+    location: { lat: 6.4520, lng: 3.4350 },
+    images: [
+      {
+        id: 'pj-1',
+        url: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=80',
+        angleName: 'Front Exterior',
+        category: 'exterior'
+      }
+    ],
+    amenities: ['Air Conditioning', 'Security System', 'Garage/Parking', 'Balcony'],
+    agent: {
+      id: 'agent-2',
+      name: 'David Miller',
+      role: 'Landlord',
+      avatar: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=250&q=80',
+      phone: '+234 (1) 551-9022',
+      email: 'david@urbanliving.com',
+      agencyName: 'Urban Living Real Estate',
+      rating: 4.8,
+      reviewsCount: 28,
+      verified: true
+    },
+    yearBuilt: 2023,
+    pricePeriod: 'year',
+    status: 'available',
+    approvalStatus: 'rejected',
+    rejectionReason: 'Uploaded Deed of Sublease is missing the legal endorsement seal and property photos only showed 1 angle instead of required multi-angle inspection (minimum 3 room views required).',
+    reviewedBy: 'Victoria Sterling (Admin)',
+    reviewedAt: '2026-08-16T18:30:00Z',
+    submittedBy: {
+      userId: 'agent-2',
+      userName: 'David Miller',
+      userEmail: 'david@urbanliving.com',
+      role: 'landlord',
+      submittedAt: '2026-08-16T10:00:00.000Z'
+    },
+    documents: [
+      {
+        id: 'doc-301',
+        name: 'Deed of Sublease Agreement (Unstamped Copy)',
+        type: 'deed_of_assignment',
+        fileSize: '1.4 MB',
+        uploadedAt: '2026-08-16',
+        verified: false,
+        notes: 'Missing legal seal and signature page 4.'
+      }
+    ],
+    featured: false,
+    viewsCount: 5,
+    createdAt: '2026-08-16'
   }
 ];
 
 export const MOCK_USERS: User[] = [
+  {
+    id: 'admin-1',
+    name: 'Uche Odiaka',
+    email: 'ucheodiaka@gmail.com',
+    role: 'admin',
+    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=250&q=80',
+    phone: '+234 (1) 800-ADMIN',
+    bio: 'Chief Executive & Compliance Administrator at EstateHaven. Oversees title deed validations, multi-angle imagery compliance, agent credential accreditations, and marketplace integrity.',
+    agencyName: 'EstateHaven Executive Board',
+    verifiedBadge: true,
+    badgeNumber: 'EH-ADMIN-001',
+    agentVerificationStatus: 'verified',
+    verifiedAt: '2026-01-01T00:00:00Z',
+    verifiedBy: 'Board of Governors',
+    credentialsCount: 4,
+    preferences: {
+      alertEmails: true,
+      pushNotifications: true,
+      currency: 'USD',
+      language: 'en'
+    }
+  },
   {
     id: 'user-buyer-1',
     name: 'Alex Rivera',
     email: 'alex.rivera@example.com',
     role: 'buyer',
     avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=250&q=80',
-    phone: '+1 (555) 234-5678',
-    bio: 'Software engineer seeking a 2-4 bed home or luxury rental apartment with pool and EV charger in Miami or LA.',
+    phone: '+234 (803) 234-5678',
+    bio: 'Tech entrepreneur and luxury real estate investor searching for prime residential penthouses and waterfront villas in Ikoyi, Banana Island, and Eko Atlantic.',
+    agentVerificationStatus: 'unverified',
+    verifiedBadge: false,
     preferences: {
       alertEmails: true,
       pushNotifications: true,
@@ -396,10 +700,17 @@ export const MOCK_USERS: User[] = [
     email: 's.jenkins@premierrealty.com',
     role: 'agent',
     avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=250&q=80',
-    phone: '+1 (305) 892-4100',
-    bio: 'Licensed Senior Real Estate Specialist with 12+ years expertise in Miami & New York luxury residential properties.',
-    agencyName: 'Premier Coastal Realty',
+    phone: '+234 (802) 892-4100',
+    bio: 'Licensed Senior Real Estate Practitioner & Fellow of NIESV with 12+ years experience in Lagos, Abuja, and international prime properties.',
+    agencyName: 'Premier Coastal Realty Lagos',
     verifiedBadge: true,
+    badgeNumber: 'LASRERA-GLD-2026-089',
+    agentVerificationStatus: 'verified',
+    lasreraRegNo: 'LASRERA/REG/2024/0912',
+    niesvRegNo: 'NIESV-A-5491',
+    verifiedAt: '2026-06-12T10:30:00Z',
+    verifiedBy: 'Uche Odiaka (Admin)',
+    credentialsCount: 3,
     preferences: {
       alertEmails: true,
       pushNotifications: true,
@@ -413,10 +724,17 @@ export const MOCK_USERS: User[] = [
     email: 'david@urbanliving.com',
     role: 'landlord',
     avatar: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=250&q=80',
-    phone: '+1 (305) 551-9022',
-    bio: 'Property Owner & Landlord managing high-end single family homes and boutique luxury apartments across Florida & California.',
+    phone: '+234 (805) 551-9022',
+    bio: 'Accredited Property Developer & Landlord managing high-end serviced residential estates and boutique luxury apartments across Ikoyi, Lekki Phase 1, and Victoria Island.',
     agencyName: 'Urban Living Real Estate',
     verifiedBadge: true,
+    badgeNumber: 'ESVARBON-VAL-1044',
+    agentVerificationStatus: 'verified',
+    lasreraRegNo: 'LASRERA/REG/2025/1102',
+    niesvRegNo: 'ESVARBON/VAL/2022/104',
+    verifiedAt: '2026-07-04T15:00:00Z',
+    verifiedBy: 'Uche Odiaka (Admin)',
+    credentialsCount: 2,
     preferences: {
       alertEmails: true,
       pushNotifications: true,
@@ -553,5 +871,107 @@ export const INITIAL_NOTIFICATIONS: AppNotification[] = [
     type: 'listing_alert',
     read: true,
     propertyId: 'prop-102'
+  }
+];
+
+export const INITIAL_AGENT_CREDENTIALS: AgentCredential[] = [
+  {
+    id: 'cred-1',
+    agentId: 'agent-1',
+    agentName: 'Sarah Jenkins',
+    agentEmail: 's.jenkins@premierrealty.com',
+    agencyName: 'Premier Coastal Realty Lagos',
+    type: 'lasrera_cert',
+    title: 'LASRERA Certified Real Estate Practitioner License',
+    licenseNumber: 'LASRERA/REG/2024/0912',
+    issuingAuthority: 'Lagos State Real Estate Regulatory Authority (LASRERA)',
+    fileName: 'LASRERA_License_Sarah_Jenkins_2026.pdf',
+    fileSize: '2.4 MB',
+    issueDate: '2024-01-15',
+    expiryDate: '2027-01-14',
+    status: 'verified',
+    notes: 'Official state accreditation verified against Lagos State Ministry of Housing electronic register.',
+    reviewedBy: 'Victoria Sterling (Admin)',
+    reviewedAt: '2026-06-12T10:30:00Z',
+    submittedAt: '2026-06-11T09:00:00Z'
+  },
+  {
+    id: 'cred-2',
+    agentId: 'agent-1',
+    agentName: 'Sarah Jenkins',
+    agentEmail: 's.jenkins@premierrealty.com',
+    agencyName: 'Premier Coastal Realty Lagos',
+    type: 'niesv_seal',
+    title: 'NIESV Professional Practicing Certificate & Seal',
+    licenseNumber: 'NIESV-A-5491',
+    issuingAuthority: 'Nigerian Institute of Estate Surveyors and Valuers',
+    fileName: 'NIESV_Fellowship_Seal_2025.pdf',
+    fileSize: '3.1 MB',
+    issueDate: '2023-05-10',
+    expiryDate: '2028-05-09',
+    status: 'verified',
+    notes: 'Professional chartered estate surveyor practicing license in good standing.',
+    reviewedBy: 'Victoria Sterling (Admin)',
+    reviewedAt: '2026-06-12T10:32:00Z',
+    submittedAt: '2026-06-11T09:05:00Z'
+  },
+  {
+    id: 'cred-3',
+    agentId: 'agent-1',
+    agentName: 'Sarah Jenkins',
+    agentEmail: 's.jenkins@premierrealty.com',
+    agencyName: 'Premier Coastal Realty Lagos',
+    type: 'cac_incorporation',
+    title: 'CAC Certificate of Company Incorporation & Status Report',
+    licenseNumber: 'RC-1849204',
+    issuingAuthority: 'Corporate Affairs Commission (CAC) Nigeria',
+    fileName: 'CAC_Premier_Coastal_Realty_RC1849204.pdf',
+    fileSize: '1.8 MB',
+    issueDate: '2021-08-20',
+    status: 'verified',
+    notes: 'Active corporate business registration with 100% equity clearance.',
+    reviewedBy: 'Victoria Sterling (Admin)',
+    reviewedAt: '2026-06-12T10:35:00Z',
+    submittedAt: '2026-06-11T09:10:00Z'
+  },
+  {
+    id: 'cred-4',
+    agentId: 'agent-2',
+    agentName: 'David Miller',
+    agentEmail: 'david@urbanliving.com',
+    agencyName: 'Urban Living Real Estate',
+    type: 'esvarbon_license',
+    title: 'ESVARBON Registration Board Annual License',
+    licenseNumber: 'ESVARBON/VAL/2022/104',
+    issuingAuthority: 'Estate Surveyors and Valuers Registration Board of Nigeria',
+    fileName: 'ESVARBON_License_David_Miller.pdf',
+    fileSize: '2.8 MB',
+    issueDate: '2022-03-01',
+    expiryDate: '2027-02-28',
+    status: 'verified',
+    notes: 'Official registration seal verified on national register.',
+    reviewedBy: 'Victoria Sterling (Admin)',
+    reviewedAt: '2026-07-04T15:00:00Z',
+    submittedAt: '2026-07-03T11:20:00Z'
+  },
+  {
+    id: 'cred-5',
+    agentId: 'agent-2',
+    agentName: 'David Miller',
+    agentEmail: 'david@urbanliving.com',
+    agencyName: 'Urban Living Real Estate',
+    type: 'lasrera_cert',
+    title: 'LASRERA Realtor Accreditation Certificate (Renewal)',
+    licenseNumber: 'LASRERA/REG/2025/1102',
+    issuingAuthority: 'Lagos State Real Estate Regulatory Authority',
+    fileName: 'LASRERA_Renewal_Receipt_2026.pdf',
+    fileSize: '1.5 MB',
+    issueDate: '2025-02-10',
+    expiryDate: '2027-02-09',
+    status: 'verified',
+    notes: 'Renewed compliance filing with Lagos Ministry of Housing.',
+    reviewedBy: 'Victoria Sterling (Admin)',
+    reviewedAt: '2026-07-04T15:05:00Z',
+    submittedAt: '2026-07-03T11:25:00Z'
   }
 ];

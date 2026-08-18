@@ -38,6 +38,78 @@ export interface AgentInfo {
   rating: number;
   reviewsCount: number;
   verified: boolean;
+  verifiedBadge?: boolean;
+  lasreraRegNo?: string;
+  niesvRegNo?: string;
+  badgeNumber?: string;
+  credentialsCount?: number;
+  verifiedAt?: string;
+}
+
+export type ApprovalStatus = 'approved' | 'pending_review' | 'rejected';
+
+export type AgentCredentialType = 
+  | 'lasrera_license'
+  | 'niesv_membership'
+  | 'cac_registration'
+  | 'scuml_certificate'
+  | 'esvarbon_license'
+  | 'professional_indemnity_insurance'
+  | 'lasrera_cert' 
+  | 'niesv_seal' 
+  | 'cac_incorporation' 
+  | 'government_id' 
+  | 'tax_compliance' 
+  | 'realtor_board';
+
+export interface AgentCredential {
+  id: string;
+  agentId: string;
+  agentName: string;
+  agentEmail: string;
+  agentAvatar?: string;
+  agencyName?: string;
+  credentialType?: AgentCredentialType;
+  type?: AgentCredentialType;
+  title: string;
+  credentialNumber?: string;
+  licenseNumber?: string;
+  issuingBody?: string;
+  issuingAuthority?: string;
+  fileUrl?: string;
+  documentUrl?: string;
+  fileName?: string;
+  fileSize?: string;
+  issueDate?: string;
+  expiryDate?: string;
+  status: 'pending' | 'verified' | 'rejected';
+  notes?: string;
+  rejectionReason?: string;
+  reviewedBy?: string;
+  reviewedAt?: string;
+  submittedAt: string;
+}
+
+export type PropertyDocumentType = 
+  | 'c_of_o' 
+  | 'deed_of_assignment' 
+  | 'survey_plan' 
+  | 'building_permit' 
+  | 'tax_clearance' 
+  | 'owner_id' 
+  | 'structural_report';
+
+export interface PropertyDocument {
+  id: string;
+  name: string;
+  type: PropertyDocumentType;
+  fileUrl?: string;
+  fileSize: string;
+  uploadedAt: string;
+  verified: boolean;
+  verifiedBy?: string;
+  verifiedAt?: string;
+  notes?: string;
 }
 
 export interface Property {
@@ -65,6 +137,19 @@ export interface Property {
   yearBuilt: number;
   pricePeriod?: 'month' | 'year' | 'total';
   status: 'available' | 'pending' | 'sold';
+  approvalStatus?: ApprovalStatus;
+  rejectionReason?: string;
+  approvalNotes?: string;
+  reviewedBy?: string;
+  reviewedAt?: string;
+  documents?: PropertyDocument[];
+  submittedBy?: {
+    userId: string;
+    userName: string;
+    userEmail: string;
+    role: string;
+    submittedAt?: string;
+  };
   featured?: boolean;
   viewsCount: number;
   virtualTourUrl?: string;
@@ -78,16 +163,26 @@ export interface UserPreferences {
   language: 'en' | 'es' | 'fr' | 'de' | 'zh' | 'ar';
 }
 
+export type UserRole = 'buyer' | 'agent' | 'landlord' | 'admin';
+
 export interface User {
   id: string;
   name: string;
   email: string;
-  role: 'buyer' | 'agent' | 'landlord';
+  password?: string;
+  role: UserRole;
   avatar: string;
   phone: string;
   bio: string;
   agencyName?: string;
   verifiedBadge?: boolean;
+  badgeNumber?: string;
+  agentVerificationStatus?: 'unverified' | 'pending' | 'verified' | 'rejected';
+  lasreraRegNo?: string;
+  niesvRegNo?: string;
+  verifiedAt?: string;
+  verifiedBy?: string;
+  credentialsCount?: number;
   preferences: UserPreferences;
 }
 
@@ -172,10 +267,52 @@ export interface AppNotification {
   title: string;
   body: string;
   time: string;
-  type: 'listing_alert' | 'viewing' | 'message' | 'system';
+  type: 'listing_alert' | 'viewing' | 'message' | 'system' | 'agent_verification';
   read: boolean;
   propertyId?: string;
   actionUrl?: string;
 }
 
 export type ViewMode = 'grid' | 'map' | 'split';
+
+export type AppView = 'landing' | 'explore' | 'user_dashboard' | 'admin_panel';
+
+export type UserDashboardTab = 
+  | 'overview' 
+  | 'saved' 
+  | 'bookings' 
+  | 'messages' 
+  | 'alerts' 
+  | 'listings' 
+  | 'credentials'
+  | 'history' 
+  | 'settings';
+
+export type AdminPanelTab = 
+  | 'analytics' 
+  | 'approvals' 
+  | 'verifications'
+  | 'agent_verifications'
+  | 'documents' 
+  | 'users' 
+  | 'logs';
+
+export type RecentInteractionType = 'detail' | '3dtour' | 'mortgage' | 'inquiry' | 'booking' | 'share';
+
+export interface RecentViewInteractions {
+  viewCount: number;
+  openedDetail?: boolean;
+  viewed3DTour?: boolean;
+  calculatedMortgage?: boolean;
+  contactedAgent?: boolean;
+  scheduledTour?: boolean;
+  shared?: boolean;
+}
+
+export interface RecentViewItem {
+  propertyId: string;
+  viewedAt: string; // ISO format string
+  viewedTimestamp: number;
+  interactions: RecentViewInteractions;
+  propertySnapshot: Property;
+}

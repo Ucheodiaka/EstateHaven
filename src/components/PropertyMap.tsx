@@ -74,8 +74,8 @@ export const PropertyMap: React.FC<PropertyMapProps> = ({ propertiesList, height
         // Formatted Price Tag Marker Icon
         const formattedPrice =
           prop.price >= 1000000
-            ? `$${(prop.price / 1000000).toFixed(1)}M`
-            : `$${(prop.price / 1000).toFixed(0)}k`;
+            ? `₦${(prop.price / 1000000).toFixed(1)}M`
+            : `₦${(prop.price / 1000).toFixed(0)}k`;
 
         const customHtml = `
           <div class="custom-map-marker bg-slate-900 hover:bg-blue-600 text-white font-extrabold text-xs px-2.5 py-1 rounded-full shadow-xl border-2 border-white transition-all transform hover:scale-110 cursor-pointer flex items-center gap-1">
@@ -101,7 +101,7 @@ export const PropertyMap: React.FC<PropertyMapProps> = ({ propertiesList, height
             <span class="absolute top-1 left-1 bg-blue-600 text-white text-[9px] font-extrabold px-1.5 py-0.5 rounded-full uppercase">${prop.listingType}</span>
           </div>
           <h4 class="font-extrabold text-xs text-slate-900 leading-tight mb-1 line-clamp-1">${prop.title}</h4>
-          <p class="text-[11px] font-extrabold text-blue-600 mb-1">$${prop.price.toLocaleString()}${prop.listingType === 'rent' ? '/mo' : ''}</p>
+          <p class="text-[11px] font-extrabold text-blue-600 mb-1">₦${prop.price.toLocaleString()}${prop.listingType === 'rent' ? '/mo' : ''}</p>
           <div class="flex items-center gap-2 text-[10px] text-slate-500 font-bold mb-2">
             <span>${prop.bedrooms} beds</span> • <span>${prop.bathrooms} baths</span> • <span>${prop.sqft} sqft</span>
           </div>

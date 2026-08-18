@@ -134,7 +134,7 @@ export const MessagingModal: React.FC = () => {
                       {activeConv.propertyTitle}
                     </h4>
                     <p className="text-[11px] text-[#888888] flex items-center gap-1">
-                      <span className="font-bold text-[#d4af37]">${activeConv.propertyPrice.toLocaleString()}{activeConv.propertyListingType === 'rent' ? '/mo' : ''}</span>
+                      <span className="font-bold text-[#d4af37]">₦{activeConv.propertyPrice.toLocaleString()}{activeConv.propertyListingType === 'rent' ? '/mo' : ''}</span>
                       <span>• Contacting {activeConv.participantName} ({activeConv.participantRole})</span>
                     </p>
                   </div>

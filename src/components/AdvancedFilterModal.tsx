@@ -95,7 +95,7 @@ export const AdvancedFilterModal: React.FC = () => {
           {/* Price Range */}
           <div>
             <label className="block text-xs font-bold text-[#d4af37] font-serif uppercase tracking-wider mb-2">
-              {t.priceRange} ($)
+              {t.priceRange} (₦)
             </label>
             <div className="grid grid-cols-2 gap-4">
               <div>

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
-import { PropertyType, ListingType, PropertyImage } from '../types';
+import { PropertyType, ListingType, PropertyImage, PropertyDocument } from '../types';
 import {
   X,
   PlusCircle,
@@ -13,7 +13,12 @@ import {
   DollarSign,
   Wand2,
   ArrowRight,
-  ArrowLeft
+  ArrowLeft,
+  FileCheck,
+  FileText,
+  ShieldCheck,
+  UploadCloud,
+  Plus
 } from 'lucide-react';
 
 export const PropertyUploaderModal: React.FC = () => {
@@ -32,15 +37,15 @@ export const PropertyUploaderModal: React.FC = () => {
   const [title, setTitle] = useState<string>('');
   const [listingType, setListingType] = useState<ListingType>('rent');
   const [propertyType, setPropertyType] = useState<PropertyType>('apartment');
-  const [price, setPrice] = useState<number>(3500);
+  const [price, setPrice] = useState<number>(3500000);
   const [bedrooms, setBedrooms] = useState<number>(2);
   const [bathrooms, setBathrooms] = useState<number>(2);
   const [sqft, setSqft] = useState<number>(1400);
   const [address, setAddress] = useState<string>('');
-  const [city, setCity] = useState<string>('Miami');
-  const [state, setState] = useState<string>('FL');
-  const [zipCode, setZipCode] = useState<string>('33139');
-  const [yearBuilt, setYearBuilt] = useState<number>(2023);
+  const [city, setCity] = useState<string>('Lagos');
+  const [state, setState] = useState<string>('Lagos State');
+  const [zipCode, setZipCode] = useState<string>('101241');
+  const [yearBuilt, setYearBuilt] = useState<number>(2024);
   const [amenities, setAmenities] = useState<string[]>(['Pool', 'Air Conditioning', 'Garage/Parking']);
   const [description, setDescription] = useState<string>('');
   const [tagline, setTagline] = useState<string>('');
@@ -74,6 +79,21 @@ export const PropertyUploaderModal: React.FC = () => {
   const [newImgUrl, setNewImgUrl] = useState<string>('');
   const [newAngleName, setNewAngleName] = useState<string>('Primary Bedroom Suite');
 
+  // Legal Title & Compliance Documents state
+  const [documents, setDocuments] = useState<PropertyDocument[]>([
+    {
+      id: `doc-${Date.now()}-1`,
+      name: 'Registered Title Deed & Survey Plan',
+      type: 'c_of_o',
+      fileSize: '3.2 MB',
+      uploadedAt: new Date().toISOString().split('T')[0],
+      verified: false,
+      notes: 'Official document stamped by Land Registry'
+    }
+  ]);
+  const [newDocName, setNewDocName] = useState<string>('');
+  const [newDocType, setNewDocType] = useState<PropertyDocument['type']>('c_of_o');
+
   if (activeModal !== 'post_property') return null;
 
   const samplePhotoOptions = [
@@ -99,6 +119,27 @@ export const PropertyUploaderModal: React.FC = () => {
 
   const handleRemovePhoto = (id: string) => {
     setImages(prev => prev.filter(img => img.id !== id));
+  };
+
+  const handleAddDocument = () => {
+    if (!newDocName.trim()) return;
+    setDocuments(prev => [
+      ...prev,
+      {
+        id: `doc-${Date.now()}`,
+        name: newDocName.trim(),
+        type: newDocType,
+        fileSize: '2.5 MB',
+        uploadedAt: new Date().toISOString().split('T')[0],
+        verified: false,
+        notes: 'Submitted for compliance audit.'
+      }
+    ]);
+    setNewDocName('');
+  };
+
+  const handleRemoveDocument = (id: string) => {
+    setDocuments(prev => prev.filter(d => d.id !== id));
   };
 
   // AI Description Generation with Gemini API endpoint
@@ -155,7 +196,7 @@ export const PropertyUploaderModal: React.FC = () => {
       const data = await res.json();
       if (data.success && data.estimatedPrice) {
         setPrice(data.estimatedPrice);
-        showToast("AI Price Estimate Applied", `Updated price to market value $${data.estimatedPrice.toLocaleString()}`, "success");
+        showToast("AI Price Estimate Applied", `Updated price to market value ₦${data.estimatedPrice.toLocaleString()}`, "success");
       }
     } catch (e) {
       console.error(e);
@@ -176,12 +217,13 @@ export const PropertyUploaderModal: React.FC = () => {
       bedrooms,
       bathrooms,
       sqft,
-      address: address || '100 Premier Ave',
+      address: address || '100 Admiralty Way, Lekki Phase 1',
       city,
       state,
       zipCode,
-      location: { lat: 25.7617, lng: -80.1918 },
+      location: { lat: 6.4474, lng: 3.4731 },
       images: images.length > 0 ? images : samplePhotoOptions.slice(0, 2).map((s, i) => ({ id: `s-${i}`, url: s.url, angleName: s.angle, category: 'exterior' })),
+      documents: documents.length > 0 ? documents : undefined,
       amenities,
       agent: {
         id: currentUser.id,
@@ -258,13 +300,13 @@ export const PropertyUploaderModal: React.FC = () => {
             onClick={() => setStep(3)}
             className={`py-2.5 transition-colors ${step === 3 ? 'bg-[#d4af37] text-black' : 'text-[#888888] hover:text-[#e0e0e0]'}`}
           >
-            3. Photo Angles
+            3. Photos & Title Docs
           </button>
           <button
             onClick={() => setStep(4)}
             className={`py-2.5 transition-colors ${step === 4 ? 'bg-[#d4af37] text-black' : 'text-[#888888] hover:text-[#e0e0e0]'}`}
           >
-            4. AI Copy & Publish
+            4. AI Copy & Submit
           </button>
         </div>
 
@@ -323,7 +365,7 @@ export const PropertyUploaderModal: React.FC = () => {
 
                 <div>
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-bold text-[#e0e0e0]">Price ($)</label>
+                    <label className="text-xs font-bold text-[#e0e0e0]">Price (₦)</label>
                     <button
                       type="button"
                       onClick={handleEstimatePrice}
@@ -510,6 +552,80 @@ export const PropertyUploaderModal: React.FC = () => {
                   </div>
                 ))}
               </div>
+
+              {/* Title & Legal Documents Section */}
+              <div className="space-y-3 pt-4 border-t border-[#1f1f1f]">
+                <div className="flex items-center justify-between">
+                  <h4 className="text-xs font-serif font-bold text-[#d4af37] flex items-center gap-1.5">
+                    <FileCheck className="w-4 h-4" />
+                    Property Title & Legal Documents ({documents.length})
+                  </h4>
+                  <span className="text-[10px] text-[#777]">Certified verification documents</span>
+                </div>
+
+                <div className="p-3 bg-amber-500/10 border border-amber-500/20 rounded-xl text-[11px] text-amber-300/90 flex items-start gap-2">
+                  <ShieldCheck className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                  <span>
+                    Administrators inspect attached title certificates (e.g. C of O, Governor's Consent, Survey Plan) to grant the official "Verified Title" badge.
+                  </span>
+                </div>
+
+                {/* Add Document Row */}
+                <div className="p-3 bg-[#121212] rounded-2xl border border-[#1f1f1f] space-y-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <input
+                      type="text"
+                      placeholder="Document Name (e.g. Registered C of O No. 49)..."
+                      value={newDocName}
+                      onChange={e => setNewDocName(e.target.value)}
+                      className="col-span-2 p-2 bg-[#0a0a0a] border border-[#222222] rounded-xl text-xs text-[#e0e0e0]"
+                    />
+                    <select
+                      value={newDocType}
+                      onChange={e => setNewDocType(e.target.value as any)}
+                      className="p-2 bg-[#0a0a0a] border border-[#222222] rounded-xl text-xs text-[#e0e0e0]"
+                    >
+                      <option value="c_of_o">Certificate of Occupancy (C of O)</option>
+                      <option value="survey_plan">Cadastral Survey Plan</option>
+                      <option value="deed_of_assignment">Deed of Assignment</option>
+                      <option value="building_permit">Building Permit Approval</option>
+                      <option value="owner_id">Vendor Government ID</option>
+                    </select>
+                  </div>
+                  <div className="flex justify-end">
+                    <button
+                      type="button"
+                      onClick={handleAddDocument}
+                      className="px-3.5 py-1.5 bg-[#252525] hover:bg-[#333] text-[#d4af37] text-xs font-bold rounded-xl flex items-center gap-1 border border-[#d4af37]/30"
+                    >
+                      <UploadCloud className="w-3.5 h-3.5" /> Attach Document
+                    </button>
+                  </div>
+                </div>
+
+                {/* Document List */}
+                <div className="space-y-2">
+                  {documents.map(doc => (
+                    <div key={doc.id} className="p-2.5 bg-[#141414] rounded-xl border border-[#222] flex items-center justify-between text-xs">
+                      <div className="flex items-center gap-2.5">
+                        <FileText className="w-4 h-4 text-[#d4af37]" />
+                        <div>
+                          <span className="font-bold text-[#f0f0f0] block">{doc.name}</span>
+                          <span className="text-[10px] text-[#777] uppercase">{doc.type.replace(/_/g, ' ')} • {doc.fileSize}</span>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => handleRemoveDocument(doc.id)}
+                        className="text-[#666] hover:text-red-400 p-1"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+
+              </div>
             </div>
           )}
 
@@ -556,6 +672,13 @@ export const PropertyUploaderModal: React.FC = () => {
                   placeholder="Enter full property description..."
                   className="w-full mt-1 p-2.5 bg-[#0a0a0a] border border-[#222222] rounded-xl text-xs leading-relaxed text-[#e0e0e0]"
                 />
+              </div>
+
+              <div className="p-3 bg-[#111] rounded-2xl border border-[#222] text-xs text-[#888] flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-[#d4af37] shrink-0" />
+                <span>
+                  By submitting, your listing enters the Admin Review Hub. Once documents and photos are verified, it will immediately be published to the public marketplace.
+                </span>
               </div>
             </div>
           )}

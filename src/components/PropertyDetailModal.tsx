@@ -48,7 +48,11 @@ export const PropertyDetailModal: React.FC = () => {
     currentUser,
     startNewConversation,
     setActiveModal,
-    showToast
+    showToast,
+    recordRecentView,
+    recentViews,
+    recentProperties,
+    openPropertyDetail
   } = useApp();
 
   const [activeAngleIndex, setActiveAngleIndex] = useState(0);
@@ -109,6 +113,7 @@ export const PropertyDetailModal: React.FC = () => {
 
   const handleConfirmBooking = (e: React.FormEvent) => {
     e.preventDefault();
+    recordRecentView(selectedProperty, 'booking');
     addBooking({
       propertyId: selectedProperty.id,
       propertyTitle: selectedProperty.title,
@@ -161,6 +166,7 @@ export const PropertyDetailModal: React.FC = () => {
   const mortgage = calculateMonthlyMortgage();
 
   const copyShareLink = () => {
+    recordRecentView(selectedProperty, 'share');
     navigator.clipboard.writeText(window.location.href);
     showToast("Link Copied", "Property listing link copied to clipboard.", "info");
   };
@@ -264,11 +270,11 @@ export const PropertyDetailModal: React.FC = () => {
 
               <div className="lg:text-right">
                 <div className="text-3xl font-serif font-bold text-[#d4af37] tracking-tight">
-                  ${selectedProperty.price.toLocaleString()}
+                  ₦{selectedProperty.price.toLocaleString()}
                   {selectedProperty.listingType === 'rent' && <span className="text-sm font-sans font-semibold text-[#888888]">{t.perMonth}</span>}
                 </div>
                 <div className="text-xs text-[#a0a0a0] font-semibold mt-0.5">
-                  Est. Mortgage: <span className="text-[#d4af37] font-bold">${mortgage.totalMonthly.toLocaleString()}/mo</span>
+                  Est. Mortgage: <span className="text-[#d4af37] font-bold">₦{mortgage.totalMonthly.toLocaleString()}/mo</span>
                 </div>
               </div>
             </div>
@@ -324,7 +330,10 @@ export const PropertyDetailModal: React.FC = () => {
             </button>
 
             <button
-              onClick={() => setActiveTab('calculator')}
+              onClick={() => {
+                setActiveTab('calculator');
+                recordRecentView(selectedProperty, 'mortgage');
+              }}
               className={`py-3.5 px-4 text-xs font-bold border-b-2 transition-all ${
                 activeTab === 'calculator'
                   ? 'border-[#d4af37] text-[#d4af37]'
@@ -447,23 +456,23 @@ export const PropertyDetailModal: React.FC = () => {
                   <div className="p-4 bg-[#0a0a0a] rounded-2xl border border-[#1f1f1f] space-y-2">
                     <div className="flex justify-between text-xs font-semibold text-[#888888]">
                       <span>Principal & Interest:</span>
-                      <span className="font-bold text-[#e0e0e0]">${mortgage.principalAndInterest.toLocaleString()}</span>
+                      <span className="font-bold text-[#e0e0e0]">₦{mortgage.principalAndInterest.toLocaleString()}</span>
                     </div>
                     <div className="flex justify-between text-xs font-semibold text-[#888888]">
                       <span>Property Taxes (Est.):</span>
-                      <span className="font-bold text-[#e0e0e0]">${mortgage.propertyTax.toLocaleString()}</span>
+                      <span className="font-bold text-[#e0e0e0]">₦{mortgage.propertyTax.toLocaleString()}</span>
                     </div>
                     <div className="flex justify-between text-xs font-semibold text-[#888888]">
                       <span>Home Insurance:</span>
-                      <span className="font-bold text-[#e0e0e0]">${mortgage.homeInsurance.toLocaleString()}</span>
+                      <span className="font-bold text-[#e0e0e0]">₦{mortgage.homeInsurance.toLocaleString()}</span>
                     </div>
                     <div className="flex justify-between text-xs font-semibold text-[#888888]">
                       <span>HOA Fees:</span>
-                      <span className="font-bold text-[#e0e0e0]">${mortgage.hoaFees.toLocaleString()}</span>
+                      <span className="font-bold text-[#e0e0e0]">₦{mortgage.hoaFees.toLocaleString()}</span>
                     </div>
                     <div className="pt-2 border-t border-[#1f1f1f] flex justify-between text-sm font-extrabold text-[#d4af37]">
                       <span>Total Estimated Monthly:</span>
-                      <span>${mortgage.totalMonthly.toLocaleString()}/mo</span>
+                      <span>₦{mortgage.totalMonthly.toLocaleString()}/mo</span>
                     </div>
                   </div>
                 </div>
@@ -477,23 +486,41 @@ export const PropertyDetailModal: React.FC = () => {
               {/* Agent Card */}
               <div className="p-5 bg-[#121212] rounded-3xl border border-[#1f1f1f]">
                 <div className="flex items-center gap-3">
-                  <img
-                    src={selectedProperty.agent.avatar}
-                    alt={selectedProperty.agent.name}
-                    className="w-12 h-12 rounded-2xl object-cover ring-1 ring-[#d4af37]/40"
-                  />
+                  <div className="relative shrink-0">
+                    <img
+                      src={selectedProperty.agent.avatar}
+                      alt={selectedProperty.agent.name}
+                      className="w-12 h-12 rounded-2xl object-cover ring-1 ring-[#d4af37]/40"
+                    />
+                    {(selectedProperty.agent.verifiedBadge || selectedProperty.agent.verified) && (
+                      <span
+                        title="LASRERA / Regulatory Certified Gold Shield Agent"
+                        className="absolute -bottom-1 -right-1 p-1 bg-[#0a0a0a] rounded-full border border-[#d4af37]/50 shadow-md"
+                      >
+                        <ShieldCheck className="w-3.5 h-3.5 text-[#d4af37] fill-[#d4af37]/20" />
+                      </span>
+                    )}
+                  </div>
                   <div>
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-1.5 flex-wrap">
                       <h4 className="text-sm font-bold text-[#e0e0e0]">
                         {selectedProperty.agent.name}
                       </h4>
-                      {selectedProperty.agent.verified && (
-                        <ShieldCheck className="w-4 h-4 text-[#d4af37]" />
+                      {(selectedProperty.agent.verifiedBadge || selectedProperty.agent.verified) && (
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#d4af37]/15 border border-[#d4af37]/40 text-[#d4af37] text-[10px] font-bold tracking-wider shadow-sm">
+                          <ShieldCheck className="w-3 h-3 fill-current" />
+                          <span>GOLD SHIELD VERIFIED</span>
+                        </span>
                       )}
                     </div>
                     <p className="text-xs text-[#888888]">
                       {selectedProperty.agent.role} {selectedProperty.agent.agencyName ? `• ${selectedProperty.agent.agencyName}` : ''}
                     </p>
+                    {selectedProperty.agent.badgeNumber && (
+                      <p className="text-[10px] font-mono text-[#d4af37]/80 mt-0.5">
+                        License: {selectedProperty.agent.badgeNumber}
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -510,6 +537,7 @@ export const PropertyDetailModal: React.FC = () => {
 
                 <button
                   onClick={() => {
+                    recordRecentView(selectedProperty, 'inquiry');
                     startNewConversation(selectedProperty, "Hello! I have a question regarding this listing.");
                     setActiveModal('messages');
                   }}
@@ -641,6 +669,60 @@ export const PropertyDetailModal: React.FC = () => {
             </div>
 
           </div>
+
+          {/* Other Recently Viewed Properties Quick Switch */}
+          {recentViews.filter(r => r.propertyId !== selectedProperty.id).length > 0 && (
+            <div className="p-6 pt-0 border-t border-[#1a1a1a] mt-4">
+              <div className="flex items-center justify-between mb-3 pt-4">
+                <div className="flex items-center gap-2">
+                  <Clock className="w-3.5 h-3.5 text-[#d4af37]" />
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#e0e0e0] font-serif">
+                    Other Recently Viewed Properties
+                  </h4>
+                </div>
+                <button
+                  onClick={() => setActiveModal('recent_views')}
+                  className="text-[11px] font-semibold text-[#d4af37] hover:underline"
+                >
+                  View All ({recentViews.length})
+                </button>
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                {recentViews
+                  .filter(r => r.propertyId !== selectedProperty.id)
+                  .slice(0, 4)
+                  .map(item => {
+                    const prop = recentProperties.find(p => p.id === item.propertyId) || item.propertySnapshot;
+                    const heroImg = prop.images[0]?.url || 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=400&q=80';
+                    return (
+                      <div
+                        key={item.propertyId}
+                        onClick={() => {
+                          openPropertyDetail(prop);
+                          setActiveAngleIndex(0);
+                          setActiveTab('overview');
+                        }}
+                        className="group bg-[#111111] hover:bg-[#161616] border border-[#202020] hover:border-[#d4af37]/60 rounded-xl p-2 cursor-pointer transition-all shadow-md"
+                      >
+                        <div className="aspect-[16/10] rounded-lg overflow-hidden bg-[#050505] mb-1.5 relative">
+                          <img src={heroImg} alt={prop.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+                          <span className="absolute top-1 left-1 px-1 py-0.5 rounded text-[8px] font-bold uppercase bg-[#d4af37] text-black">
+                            {prop.listingType}
+                          </span>
+                        </div>
+                        <h5 className="text-[11px] font-bold text-[#e0e0e0] truncate group-hover:text-[#d4af37]">
+                          {prop.title}
+                        </h5>
+                        <p className="text-[10px] text-[#777777] truncate">{prop.city}</p>
+                        <p className="text-[11px] font-extrabold text-[#d4af37] mt-0.5">
+                          ₦{prop.price.toLocaleString()}
+                        </p>
+                      </div>
+                    );
+                  })}
+              </div>
+            </div>
+          )}
 
         </div>
 

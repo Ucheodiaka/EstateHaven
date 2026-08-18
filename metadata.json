@@ -1,6 +1,6 @@
 {
   "name": "EstateHaven - Real Estate Platform",
-  "description": "Comprehensive real estate marketplace for property listings, multi-angle viewings, interactive map search, secure messaging, viewing calendar, instant alerts, and multi-language support.",
+  "description": "Comprehensive luxury real estate marketplace with Nigerian Naira pricing, administrator property verification hub, document certification (C of O, survey plans), multi-angle photos, interactive map search, and viewing scheduler.",
   "requestFramePermissions": ["geolocation"],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

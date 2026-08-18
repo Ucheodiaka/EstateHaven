@@ -102,6 +102,10 @@ export interface TranslationDictionary {
   savedFavorites: string;
   myBookings: string;
   darkLightMode: string;
+  recentViews: string;
+  clearRecentViews: string;
+  cachedOffline: string;
+  navRecentViews: string;
 }
 
 export const translations: Record<Language, TranslationDictionary> = {
@@ -197,7 +201,11 @@ export const translations: Record<Language, TranslationDictionary> = {
     myListings: "My Listed Properties",
     savedFavorites: "Saved Favorites",
     myBookings: "My Scheduled Viewings",
-    darkLightMode: "Toggle Dark Mode"
+    darkLightMode: "Toggle Dark Mode",
+    recentViews: "Recently Viewed",
+    clearRecentViews: "Clear History",
+    cachedOffline: "Cached Offline",
+    navRecentViews: "Recent Views"
   },
   es: {
     appName: "EstateHaven",
@@ -291,7 +299,11 @@ export const translations: Record<Language, TranslationDictionary> = {
     myListings: "Mis Propiedades",
     savedFavorites: "Favoritos Guardados",
     myBookings: "Mis Visitas Agendadas",
-    darkLightMode: "Modo Oscuro"
+    darkLightMode: "Modo Oscuro",
+    recentViews: "Vistos Recientemente",
+    clearRecentViews: "Borrar Historial",
+    cachedOffline: "Caché Offline",
+    navRecentViews: "Vistos Recientes"
   },
   fr: {
     appName: "EstateHaven",
@@ -385,7 +397,11 @@ export const translations: Record<Language, TranslationDictionary> = {
     myListings: "Mes Annonces",
     savedFavorites: "Favoris",
     myBookings: "Mes Visites",
-    darkLightMode: "Mode Sombre"
+    darkLightMode: "Mode Sombre",
+    recentViews: "Vus Récemment",
+    clearRecentViews: "Effacer l'historique",
+    cachedOffline: "Caché Hors-Ligne",
+    navRecentViews: "Vus Récemment"
   },
   de: {
     appName: "EstateHaven",
@@ -479,7 +495,11 @@ export const translations: Record<Language, TranslationDictionary> = {
     myListings: "Meine Inserate",
     savedFavorites: "Merkliste",
     myBookings: "Meine Besichtigungen",
-    darkLightMode: "Dunkelmodus"
+    darkLightMode: "Dunkelmodus",
+    recentViews: "Zuletzt Angesehen",
+    clearRecentViews: "Verlauf löschen",
+    cachedOffline: "Offline Gespeichert",
+    navRecentViews: "Zuletzt Angesehen"
   },
   zh: {
     appName: "EstateHaven",
@@ -573,7 +593,11 @@ export const translations: Record<Language, TranslationDictionary> = {
     myListings: "我发布的房源",
     savedFavorites: "收藏的房源",
     myBookings: "我的看房预约",
-    darkLightMode: "深色模式"
+    darkLightMode: "深色模式",
+    recentViews: "最近浏览记录",
+    clearRecentViews: "清空浏览历史",
+    cachedOffline: "已离线缓存",
+    navRecentViews: "最近浏览"
   },
   ar: {
     appName: "EstateHaven",
@@ -667,6 +691,10 @@ export const translations: Record<Language, TranslationDictionary> = {
     myListings: "عقاراتي المعروضة",
     savedFavorites: "المفضلة",
     myBookings: "مواعيد معايناتي",
-    darkLightMode: "الوضع الداكن"
+    darkLightMode: "الوضع الداكن",
+    recentViews: "العقارات التي تمت زيارتها",
+    clearRecentViews: "مسح السجل",
+    cachedOffline: "مخزن محلياً",
+    navRecentViews: "المعاينات الأخيرة"
   }
 };

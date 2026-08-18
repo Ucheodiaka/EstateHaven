@@ -37,9 +37,9 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property }) => {
 
   const formatPrice = (price: number, type: 'rent' | 'sale') => {
     if (type === 'rent') {
-      return `$${price.toLocaleString()}${t.perMonth}`;
+      return `₦${price.toLocaleString()}${t.perMonth}`;
     }
-    return `$${price.toLocaleString()}`;
+    return `₦${price.toLocaleString()}`;
   };
 
   const handleNextImg = (e: React.MouseEvent) => {
@@ -193,22 +193,38 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property }) => {
         {/* Agent Info & Quick Contact */}
         <div className="flex items-center justify-between pt-2 border-t border-[#181818]">
           <div className="flex items-center gap-2 min-w-0">
-            <img
-              src={property.agent.avatar}
-              alt={property.agent.name}
-              className="w-8 h-8 rounded-full object-cover ring-1 ring-[#d4af37]/40 shrink-0"
-            />
+            <div className="relative shrink-0">
+              <img
+                src={property.agent.avatar}
+                alt={property.agent.name}
+                className="w-8 h-8 rounded-full object-cover ring-1 ring-[#d4af37]/40"
+              />
+              {(property.agent.verifiedBadge || property.agent.verified) && (
+                <span
+                  title={property.agent.badgeNumber ? `Verified Agent (${property.agent.badgeNumber})` : "Certified Verified Agent"}
+                  className="absolute -bottom-1 -right-1 p-0.5 bg-[#0a0a0a] rounded-full border border-[#d4af37]/50 shadow-md"
+                >
+                  <ShieldCheck className="w-3 h-3 text-[#d4af37] fill-[#d4af37]/20" />
+                </span>
+              )}
+            </div>
             <div className="min-w-0">
-              <div className="flex items-center gap-1">
+              <div className="flex items-center gap-1.5">
                 <span className="text-xs font-bold text-[#e0e0e0] truncate">
                   {property.agent.name}
                 </span>
-                {property.agent.verified && (
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#d4af37] shrink-0" />
+                {(property.agent.verifiedBadge || property.agent.verified) && (
+                  <span
+                    className="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded-full bg-[#d4af37]/15 border border-[#d4af37]/40 text-[#d4af37] text-[9px] font-bold shrink-0 tracking-wider shadow-sm"
+                    title={`Regulatory Certified: ${property.agent.badgeNumber || 'LASRERA Licensed'}`}
+                  >
+                    <ShieldCheck className="w-2.5 h-2.5 shrink-0 fill-current" />
+                    <span>VERIFIED</span>
+                  </span>
                 )}
               </div>
               <span className="text-[10px] text-[#888888] capitalize block truncate">
-                {property.agent.role}
+                {property.agent.role} {property.agent.agencyName ? `• ${property.agent.agencyName}` : ''}
               </span>
             </div>
           </div>
